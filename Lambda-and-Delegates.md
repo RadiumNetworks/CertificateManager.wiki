@@ -14,11 +14,6 @@ ParameterExpression paramX = Expression.Parameter(typeof(int), "x");
 BinaryExpression body = Expression.Multiply(paramX, Expression.Constant(2));
 
 //Creating the lambda function
-//Func<int,int> is a delegate that uses an int value as input and an int value as output (last parameter)
-//https://learn.microsoft.com/de-de/dotnet/api/system.func-2?view=net-10.0
-//other used delegates in the code are action<....> or predicate<....>
-//https://learn.microsoft.com/de-de/dotnet/api/system.action?view=net-10.0
-//https://learn.microsoft.com/de-de/dotnet/api/system.predicate-1?view=net-10.0
 Expression<Func<int, int>> lambda = Expression.Lambda<Func<int, int>>(body, paramX);
 
 
@@ -26,3 +21,9 @@ Expression<Func<int, int>> lambda = Expression.Lambda<Func<int, int>>(body, para
 Func<int, int> compiled = lambda.Compile();
 
 ```
+
+Func<int,int> is a delegate that uses an int value as input and an int value as output (last parameter)<br/>
+https://learn.microsoft.com/de-de/dotnet/api/system.func-2?view=net-10.0<br/>
+other used delegates in the code are action<....> or predicate<....><br/>
+https://learn.microsoft.com/de-de/dotnet/api/system.action?view=net-10.0<br/>
+https://learn.microsoft.com/de-de/dotnet/api/system.predicate-1?view=net-10.0

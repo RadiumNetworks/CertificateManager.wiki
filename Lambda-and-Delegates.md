@@ -16,6 +16,8 @@ BinaryExpression body = Expression.Multiply(paramX, Expression.Constant(2));
 //Creating the lambda function
 Expression<Func<int, int>> lambda = Expression.Lambda<Func<int, int>>(body, paramX);
 
+//Here the "static" part is the declaration of the in/out parameter types that cannot be represented by variables,
+// which leads to additional lines in the code
 
 //compiling the lambda function
 Func<int, int> compiled = lambda.Compile();

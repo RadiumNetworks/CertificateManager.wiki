@@ -52,7 +52,7 @@ public sealed partial class MainWindow : Window
 
 ~~~
 
-###  program.cs file
+program.cs file
 ~~~c#
 
 builder.Host.UseWindowsService();

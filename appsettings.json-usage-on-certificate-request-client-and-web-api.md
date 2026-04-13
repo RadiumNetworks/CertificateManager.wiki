@@ -90,3 +90,65 @@ builder.WebHost.ConfigureKestrel((context, options) =>
 The web api runs as a service on a different machine and needs to be registered using
 
 sc.exe create CertificateManager binPath="C:\<path>\CertificateManager.exe"
+
+
+* using the appsettings.json in the Web Interface
+
+~~~json
+{
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning"
+    }
+  },
+  "ConnectionStrings": {
+    "Default": "Data Source=DATA01\\PKIDB;Initial Catalog=CADB;Integrated Security=True;Encrypt=False;TrustServerCertificate=True"
+  },
+  "CAOptions": [ "SECURECA01", "SECURECA02", "Extern" ],
+  "Roles": {
+    "Admin": "S-1-5-21-2929227129-1311530288-1441055533-512"
+  },
+  "AllowedHosts": "*"
+}
+~~~
+
+e.g. the CAOptions are read as Singleton ( applicationwide state ) in the program.cs
+
+~~~c#
+builder.Services.AddSingleton<CAOptionsService>();
+~~~
+
+which references a class to read the options
+
+~~~c#
+namespace CertificateManager.Services;
+
+public class CAOptionsService
+{
+    public string[] Options { get; }
+    public string Default => Options.Length > 0 ? Options[0] : string.Empty;
+
+    public CAOptionsService(IConfiguration configuration)
+    {
+        Options = configuration.GetSection("CAOptions").Get<string[]>() ?? [];
+    }
+}
+~~~
+
+In the razor pages the class is referenced and used afterwards
+
+~~~c#
+@inject CAOptionsService CAOptionsService
+
+@code {
+    private string[] _caOptions = [];
+    public string CAOption { get; set; } = string.Empty;
+
+    protected override void OnInitialized()
+    {
+        _caOptions = CAOptionsService.Options;
+        CAOption = CAOptionsService.Default;
+    }
+}
+~~~
